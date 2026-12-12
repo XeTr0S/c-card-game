@@ -1,0 +1,10 @@
+config.ini
+
+build/
+*.o
+*.exe
+
+saves/
+snapshot/
+
+docs/TODO.md
