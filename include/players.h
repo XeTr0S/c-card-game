@@ -18,7 +18,7 @@ typedef enum {
 } UpgradeType;
 
 typedef struct {
-    char name[32];
+    char *name;
 
     int level;
     int xp;
@@ -36,5 +36,10 @@ typedef struct {
     int pack_reserved;
     time_t last_login;
 } Player;
+
+void player_init(Player *p, const char *name);
+void player_free(Player *p);
+
+int player_xp_to_next(const Player *p);
 
 #endif
