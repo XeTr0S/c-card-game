@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 #include <time.h>
 
 #include "players.h"
@@ -36,5 +37,39 @@ void player_free(Player *p){
 }
 
 int player_xp_to_next(const Player *p){
-    return p->level * 100;
+    return (int)(pow(p->level,1.5) * 100);
+}
+
+int player_add_xp(Player *p, int amount){
+    int level_reach = 0;
+
+    if (amount < 0){
+        printf("Erreur : la valeur d'xp ajouter ne peut pas être négatif.\n");
+        return 0;
+    }
+
+    p->xp += amount;
+
+    while (p->xp >= player_xp_to_next(p)){
+        int seuil = player_xp_to_next(p);
+        
+        p->xp -= seuil; 
+        p->level += 1;
+        level_reach += 1;
+    }
+
+    return level_reach;
+}
+
+int player_spend(Player *p, int amount){
+    if (amount < 0){
+        printf("Erreur : la valeur de dépense ne peut pas être négatif.\n");
+        return 0;  
+    } else if (amount > p->currency){
+        printf("Erreur : vous ne pouvez pas dépensez plus que votre argent !\n");
+        return 0;  
+    }
+
+    p->currency -= amount;
+    return 1;
 }
