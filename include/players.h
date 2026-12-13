@@ -41,5 +41,8 @@ void player_init(Player *p, const char *name);
 void player_free(Player *p);
 
 int player_xp_to_next(const Player *p);
+int player_add_xp(Player *p, int amount);
+
+int player_spend(Player *p, int amount);
 
 #endif
