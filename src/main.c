@@ -4,6 +4,7 @@
 #include <string.h>
 #include <time.h>
 
+#include "raylib.h"
 #include "players.h"
 #include "config.h"
 
@@ -233,5 +234,21 @@ int main(){
     printf("  packs : %d par heure, %d max\n", cfg.packs_per_hour, cfg.max_packs);
 
     printf("Tous les tests passent.\n");
+
+    SetTraceLogLevel(LOG_WARNING);
+    InitWindow(cfg.width, cfg.height, "Card Clash");
+    SetTargetFPS(60);
+
+    while (!WindowShouldClose()) {
+        BeginDrawing();
+            ClearBackground(RAYWHITE);
+            DrawText("Card Clash", 40, 40, 40, DARKGRAY);
+            DrawText(TextFormat("Fenetre : %d x %d (lue dans config.conf)", cfg.width, cfg.height),
+                     40, 100, 20, GRAY);
+            DrawText("Echap pour quitter", 40, 140, 20, LIGHTGRAY);
+        EndDrawing();
+    }
+
+    CloseWindow();
     return 0;
 }
