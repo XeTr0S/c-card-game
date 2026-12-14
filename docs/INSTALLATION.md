@@ -48,7 +48,7 @@ Le programme doit être lancé depuis la racine : les fichiers `config.conf` et 
 
 ## Configuration : `config.conf`
 
-Le fichier `config.conf`, à la racine, contient les réglages du jeu au format `clé=valeur`. Les lignes qui commencent par `#` ou `;` sont des commentaires, et les lignes `[section]` servent seulement à organiser le fichier.
+Le fichier `config.conf` n'est pas fourni : il est **créé à la racine au premier lancement**, avec les valeurs par défaut. Il contient les réglages du jeu au format `clé=valeur`. Les lignes qui commencent par `#` ou `;` sont des commentaires, et les lignes `[section]` servent seulement à organiser le fichier.
 
 | Clé | Rôle | Valeurs acceptées | Défaut |
 |---|---|---|---|
@@ -68,11 +68,18 @@ Les modifications sont prises en compte au lancement suivant, sans recompiler.
 
 ## Ce que fait le programme pour l'instant
 
-Cette version contient la logique de base :
-1. il lance les tests unitaires des fonctions du joueur (création, XP et niveaux, monnaie) et de la configuration (lecture, écriture, valeurs par défaut) ;
-2. il charge `config.conf`, ou le crée s'il est absent, puis affiche les valeurs lues.
+`mingw32-make run` enchaîne quatre étapes :
 
-Pour vérifier que la configuration fonctionne : modifier `width=1280` en `width=800` dans `config.conf`, puis relancer avec `mingw32-make run`. La ligne `fenêtre : 800 x 720` apparaît.
+1. **Tests unitaires** (terminal) : fonctions du joueur (création, XP et niveaux, monnaie) et de la configuration (lecture, écriture, valeurs par défaut). Chaque test affiche `OK`.
+2. **Configuration** (terminal) : chargement de `config.conf` (ou création s'il est absent), puis affichage des valeurs lues.
+3. **Combat simplifié** (terminal) : la feature principale du jeu. Deux camps de 4 cartes s'affrontent automatiquement : une carte contre une, chacun son tour, une carte K.O. est remplacée par la suivante, et le camp qui n'a plus de cartes perd. Chaque attaque est affichée, puis le gagnant.
+4. **Fenêtre raylib** (proof of concept graphique) : elle s'ouvre à la taille lue dans `config.conf` et montre le résultat du combat (les 8 cartes avec leur ATK et leurs PV, les cartes K.O. et le gagnant). Fermer avec Échap.
+
+Cette version simplifiée n'a pas encore les capacités, les supports, les bordures en combat ni la collection : les cartes du combat sont écrites dans `src/main.c`.
+
+### Vérifier que la configuration fonctionne
+
+Après un premier lancement, modifier `width=1280` en `width=800` et `height=720` en `height=600` dans `config.conf`, puis relancer avec `mingw32-make run` : la fenêtre s'ouvre plus petite, et le terminal affiche `fenêtre : 800 x 600`. Le résultat du combat est prévu pour une fenêtre d'au moins 800 × 600.
 
 ## Problèmes connus
 

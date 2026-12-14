@@ -4,8 +4,10 @@
 #include <string.h>
 #include <time.h>
 
+#include "raylib.h"
 #include "players.h"
 #include "config.h"
+#include "battle.h"
 
 static void test_player_init(){
     Player p;
@@ -233,5 +235,74 @@ int main(){
     printf("  packs : %d par heure, %d max\n", cfg.packs_per_hour, cfg.max_packs);
 
     printf("Tous les tests passent.\n");
+
+    printf("\n===== COMBAT =====\n");
+
+    Battle combat = {
+        {
+
+            { { {"Guerrier",  35, 120, 120},
+                {"Archere",   45,  80,  80},
+                {"Mage",      60,  60,  60},
+                {"Paladin",   25, 150, 150} }, 0 },
+
+            { { {"Gobelin",   20,  70,  70},
+                {"Orc",       40, 110, 110},
+                {"Troll",     30, 160, 160},
+                {"Dragon",    55, 130, 130} }, 0 }
+        },
+        0,
+        0
+    };
+
+    int gagnant = battle_run(&combat);
+
+    if (gagnant == -1) {
+        printf("\nMatch nul apres %d tours.\n", combat.turn);
+    } else {
+        printf("\nVictoire du camp %d en %d tours !\n", gagnant, combat.turn);
+    }
+
+    SetTraceLogLevel(LOG_WARNING);
+    InitWindow(cfg.width, cfg.height, "Card Clash");
+    SetTargetFPS(60);
+
+    while (!WindowShouldClose()) {
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
+        DrawText("Card Clash - resultat du combat", 40, 30, 30, DARKGRAY);
+
+        for (int s = 0; s < 2; s++) {
+            DrawText(TextFormat("Camp %d", s), 40, 75 + s * 230, 20, DARKGRAY);
+
+            for (int i = 0; i < DECK_SIZE; i++) {
+                BattleCard *c = &combat.sides[s].cards[i];
+                int x = 40 + i * 170;
+                int y = 100 + s * 230;
+
+                Color fond = (c->hp > 0) ? SKYBLUE : LIGHTGRAY;
+                DrawRectangle(x, y, 150, 190, fond);
+                DrawRectangleLines(x, y, 150, 190, DARKGRAY);
+
+                DrawText(c->name, x + 10, y + 10, 20, BLACK);
+                DrawText(TextFormat("ATK %d", c->atk), x + 10, y + 120, 18, DARKGRAY);
+                DrawText(TextFormat("PV %d/%d", c->hp, c->max_hp), x + 10, y + 150, 18,
+                         (c->hp > 0) ? DARKGREEN : RED);
+
+                if (c->hp == 0) {
+                    DrawText("K.O.", x + 45, y + 60, 30, RED);
+                }
+            }
+        }
+
+        if (gagnant == -1) {
+            DrawText("Match nul", 40, 560, 30, DARKGRAY);
+        } else {
+            DrawText(TextFormat("Victoire du camp %d !", gagnant), 40, 560, 30, DARKGREEN);
+        }
+        EndDrawing();
+    }
+
+    CloseWindow();
     return 0;
 }
