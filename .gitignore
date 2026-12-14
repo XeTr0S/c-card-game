@@ -1,4 +1,4 @@
-config.ini
+config.conf
 
 build/
 *.o
